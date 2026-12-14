@@ -1,52 +1,177 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FireForestStatus: 
-      $ref: "https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/model.yaml#/FireForestStatus"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/swagger.yaml
 info:
-  description:  |
-    This entity describes the possible presence of smoke and/or fire in a forest.
   title: FireForestStatus
-  version: "0.1.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FireForestStatus
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/examples/example-normalized.jsonld"
+  description: This entity describes the possible presence of smoke and/or fire in a forest.
+  version: 0.1.1
+externalDocs:
+  description: FireForestStatus data model
+  url: https://github.com/smart-data-models/dataModel.Forestry/tree/master/FireForestStatus
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFireForestStatusEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FireForestStatus
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FireForestStatus'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FireForestStatus:FireForestStatus-South-1
+                    type: FireForestStatus
+                    description: Status of the Ourense Forest (south)
+                    dryLeavesDetected: 0.2
+                    fireDetected: false
+                    fireDetectedConfidence: 0.8
+                    fireRiskIndex: 0.1
+                    greenLeavesDetected: 0.5
+                    litterCoverage: 0.6
+                    location:
+                      type: Point
+                      coordinates:
+                      - 42.206302
+                      - -7.887465
+                    name: Ourense Forest - South
+                    relativeHumidity: 0.7
+                    smokeDetected: false
+                    smokeDetectedConfidence: 0.9
+                    soilTemperature: 25
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Forestry/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FireForestStatus:id:JPEX:39548913
+                    type: FireForestStatus
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: Ourense
+                        addressRegion: Galicia
+                        addressCountry: ES
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                        areaServed: ''
+                    alternateName:
+                      type: Property
+                      value: Ourense Forest - South
+                    areaServed:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: ''
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2011-04-09T04:07:43Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2011-04-09T04:07:43Z'
+                    description:
+                      type: Property
+                      value: Status of the Ourense Forest (south)
+                    dryLeavesDetected:
+                      type: Property
+                      value: 0.2
+                    fireDetected:
+                      type: Property
+                      value: false
+                    fireDetectedConfidence:
+                      type: Property
+                      value: 0.8
+                    fireForestDailyRiskIndex:
+                      type: Property
+                      value: 864.6
+                    fireRiskIndex:
+                      type: Property
+                      value: 0.1
+                    fireWeatherIndex:
+                      type: Property
+                      value: 864.6
+                    greenLeavesDetected:
+                      type: Property
+                      value: 0.5
+                    litterCoverage:
+                      type: Property
+                      value: 0.6
+                    location:
+                      type: Property
+                      value:
+                        type: Point
+                        coordinates:
+                        - 42.206302
+                        - -7.887465
+                    name:
+                      type: Property
+                      value: Ourense Forest - South
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:FireForestStatus:items:IPCZ:25073160
+                      - urn:ngsi-ld:FireForestStatus:items:FPRB:78814414
+                    relativeHumidity:
+                      type: Property
+                      value: 0.7
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:FireForestStatus:items:XZGT:71938385
+                      - urn:ngsi-ld:FireForestStatus:items:GBWU:95431484
+                    smokeDetected:
+                      type: Property
+                      value: false
+                    smokeDetectedConfidence:
+                      type: Property
+                      value: 0.9
+                    soilTemperature:
+                      type: Property
+                      value: 25
+                    source:
+                      type: Property
+                      value: ''
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Forestry/master/context.jsonld
+components:
+  schemas:
+    FireForestStatus:
+      $ref: https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/model.yaml#/FireForestStatus
