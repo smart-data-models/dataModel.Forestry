@@ -7,7 +7,7 @@ Version: 0.1.1
 This entity describes the possible presence of smoke and/or fire in a forest.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Forestry/FireForestStatus/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Forestry/blob/master/FireForestStatus/doc/spec.md)
 
